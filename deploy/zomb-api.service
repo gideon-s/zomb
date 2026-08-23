@@ -1,0 +1,22 @@
+[Unit]
+Description=ZOMB leaderboard API (node server.js)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/blackgoat/zomb
+Environment=PORT=8010
+Environment=ZOMB_DATA_DIR=/var/lib/zomb
+ExecStart=/usr/bin/node /var/www/blackgoat/zomb/server.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/zomb
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+{
+  "name": "zomb",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Top-down neon zombie survival: Berzerk rooms, Major Havoc vectors, Hotline Miami tempo.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" }
+}
