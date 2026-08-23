@@ -11,7 +11,8 @@ npm start            # = node server.js  ->  http://localhost:8000
 ```
 
 `server.js` is a zero-dependency Node server (Node ≥ 18) that serves the game **and** the
-shared leaderboard API. You can also just open `index.html` directly or use any static
+shared leaderboard API. Live at https://theblackgoatsociety.com/zomb/ (deploy notes in
+`deploy/DEPLOY.md`). You can also just open `index.html` directly or use any static
 server — the game works the same, the leaderboard just falls back to local-only.
 
 | Input | Action |

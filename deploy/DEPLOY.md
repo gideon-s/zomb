@@ -9,13 +9,11 @@ Box: Hetzner `root@89.167.67.129` (same box as BGID).
 
 ## First install
 ```bash
-apt install -y nodejs                                   # Ubuntu 26.04 -> Node 22
-mkdir -p /var/www/blackgoat/zomb /var/lib/zomb
-chown www-data:www-data /var/lib/zomb
-# from your machine (tar over ssh; rsync works too if you have it):
-tar czf - index.html style.css src server.js package.json README.md deploy \
-  | ssh root@89.167.67.129 'tar xzf - -C /var/www/blackgoat/zomb && chown -R www-data:www-data /var/www/blackgoat/zomb'
-cp /var/www/blackgoat/zomb/deploy/zomb-api.service /etc/systemd/system/
+apt install -y nodejs git                              # Ubuntu 26.04 -> Node 22
+mkdir -p /var/lib/zomb && chown www-data:www-data /var/lib/zomb
+cd /var/www/blackgoat
+sudo -u www-data git clone https://github.com/gideon-s/zomb.git zomb   # tree owned by www-data
+cp zomb/deploy/zomb-api.service /etc/systemd/system/
 systemctl daemon-reload && systemctl enable --now zomb-api
 # nginx: paste deploy/nginx-zomb.conf into the server block in /etc/nginx/sites-enabled/bgid
 nginx -t && systemctl reload nginx
@@ -24,9 +22,12 @@ nginx -t && systemctl reload nginx
 curl -s https://theblackgoatsociety.com/zomb/api/scores
 ```
 
-## Updating
+## Updating (same shape as BGID)
+The box is a git clone of `origin/main`, owned by `www-data`. Run git as that user
+(running as root trips git's "dubious ownership" guard):
 ```bash
-tar czf - index.html style.css src server.js package.json README.md deploy \
-  | ssh root@89.167.67.129 'tar xzf - -C /var/www/blackgoat/zomb && chown -R www-data:www-data /var/www/blackgoat/zomb && systemctl restart zomb-api'
+cd /var/www/blackgoat/zomb
+sudo -u www-data git pull --ff-only
+systemctl restart zomb-api          # only needed if server.js changed; static files are live at once
 ```
-Static changes are live immediately; only `server.js` changes need the restart.
+Scores live outside the tree in `/var/lib/zomb/scores.json`, so pulls never touch them.
